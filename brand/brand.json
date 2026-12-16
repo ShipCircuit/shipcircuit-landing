@@ -1,0 +1,7 @@
+{
+  "name": "ShipCircuit",
+  "shortName": "ShipCircuit",
+  "description": "Track every shipment across carriers in one place, with rule-based alerts and delivery analytics.",
+  "domain": "shipcircuit.example",
+  "supportEmail": "support@shipcircuit.example"
+}

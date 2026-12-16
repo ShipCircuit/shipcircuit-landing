@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Scroll story. Each scene is a tall <section> whose .frame sticks to the viewport. The runtime writes the
+ * section's pinned progress to --p (0 → 1); everything that moves in HTML is a CSS function of --p.
+ * <html data-tier> picks the version (see src/runtime/tier.ts):
+ *   static (also no-JS and reduced motion): no pinning, final states (--p: 1), an SVG poster per scene;
+ *   lite / full: pinned scenes over the fixed WebGL canvas.
+ */
+
+:root {
+  color-scheme: dark;
+  --len-scale: 1;
+  --header: 4rem;
+}
+@media (max-width: 767px) {
+  :root {
+    --len-scale: 0.7;
+  }
+}
+
+html {
+  background: theme("colors.ink");
+}
+body {
+  @apply bg-ink font-sans text-fog antialiased;
+}
+
+/* The canvas, behind every section. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+html[data-canvas="ready"] .stage {
+  opacity: 1;
+}
+html[data-tier="static"] .stage {
+  display: none;
+}
+
+.scene {
+  --p: 0;
+  position: relative;
+  z-index: 1;
+  height: calc(max(1, var(--len) * var(--len-scale)) * 100svh);
+}
+.frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  padding: calc(var(--header) + 1.5rem) clamp(1.25rem, 5vw, 4rem) 1.5rem;
+  gap: 1.5rem;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .frame[data-layout="split"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .frame[data-layout="split"] > .slot {
+    height: 100%;
+  }
+}
+/* Labels on the stops of the zoomed-in shipments; the stage moves them every frame. */
+.places {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-tier="static"] .places {
+  display: none;
+}
+.place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.place-pill {
+  position: absolute;
+  left: 0;
+  bottom: 16px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(5 18 34 / 0.85);
+  padding: 0.2rem 0.55rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: theme("colors.fog");
+  backdrop-filter: blur(6px);
+}
+.place-role {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: theme("colors.muted");
+}
+.place[data-role="from"] .place-role,
+.place[data-role="to"] .place-role {
+  color: theme("colors.circuit");
+}
+.place[data-role="to"] .place-pill {
+  border-color: rgb(69 210 222 / 0.45);
+}
+.place[data-role="hold"] .place-role {
+  color: theme("colors.amber");
+}
+.place[data-role="hold"] .place-pill {
+  border-color: rgb(255 181 71 / 0.45);
+}
+
+/* Content sections scroll normally over the dimmed globe. */
+.scene[data-flow] {
+  height: auto;
+}
+.scene[data-flow]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(5 18 34 / 0.35),
+    rgb(5 18 34 / 0.8) 75%
+  );
+}
+
+/* Keeps copy readable over the globe, which may extend behind it. */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(5 18 34 / 0.88) 0%,
+    rgb(5 18 34 / 0.55) 35%,
+    transparent 60%
+  );
+}
+@media (min-width: 1024px) {
+  .frame[data-layout="split"]::before {
+    background: linear-gradient(
+      90deg,
+      rgb(5 18 34 / 0.88) 0%,
+      rgb(5 18 34 / 0.55) 32%,
+      transparent 50%
+    );
+  }
+}
+.frame[data-layout="stack"]::before {
+  background: linear-gradient(180deg, rgb(5 18 34 / 0.7) 0%, transparent 45%);
+}
+.frame[data-layout="stack"] {
+  justify-items: center;
+  text-align: center;
+}
+
+/* --- Hero: the product circuit on top, the globe as a horizon below. --- */
+/* The board keeps its aspect ratio, so the HTML steps (placed in %) stay on the SVG's rails. */
+.circuit {
+  aspect-ratio: 360 / 310;
+  width: min(100%, calc(34svh * 360 / 310));
+}
+@media (min-width: 768px) {
+  .circuit {
+    aspect-ratio: 1240 / 280;
+    width: min(100%, 72rem);
+  }
+}
+/* Steps and pads light up as the current reaches them (--d into the 6 s loop). */
+.circuit-node {
+  left: var(--mx);
+  top: var(--my);
+  animation: node-on 6s ease-out infinite;
+  animation-delay: var(--d);
+}
+@media (min-width: 768px) {
+  .circuit-node {
+    left: var(--x);
+    top: var(--y);
+  }
+}
+@keyframes node-on {
+  0%,
+  20%,
+  100% {
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.5);
+  }
+  3% {
+    border-color: theme("colors.circuit");
+    box-shadow:
+      0 0 0 1px rgb(69 210 222 / 0.35),
+      0 0 32px rgb(69 210 222 / 0.35);
+  }
+}
+/* Light running along a rail: a short dash travels the path once per 6 s loop, after --d. */
+.rail-beam {
+  stroke-dasharray: 14 260;
+  stroke-dashoffset: 26;
+  animation: rail-beam 6s linear infinite;
+  animation-delay: var(--d);
+}
+@keyframes rail-beam {
+  0% {
+    stroke-dashoffset: 26;
+  }
+  11%,
+  100% {
+    stroke-dashoffset: -116;
+  }
+}
+/* A slower, fainter current on the board's buses. */
+.bus-beam {
+  stroke-dasharray: 10 260;
+  stroke-dashoffset: 20;
+  opacity: 0.55;
+  animation: rail-beam 7s linear infinite;
+  animation-delay: var(--d);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-beam,
+  .bus-beam {
+    display: none;
+  }
+  .circuit-node {
+    animation: none;
+  }
+}
+
+.slot {
+  container-type: size;
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: 0;
+}
+
+/* Posters: the hero's first paint on every tier, every scene's picture on the static tier. */
+.poster {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--dy, 0) * 100cqh);
+  width: calc(var(--zoom) * 130cqmin);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+  user-select: none;
+}
+html:not([data-tier="static"]) .poster:not([data-hero]) {
+  display: none;
+}
+.poster[data-hero] {
+  transition: opacity 0.9s ease;
+}
+html[data-canvas="ready"] .poster[data-hero] {
+  opacity: 0;
+}
+
+html[data-tier="static"] .scene {
+  --p: 1 !important;
+  height: auto;
+}
+html[data-tier="static"] .frame {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+html[data-tier="static"] .slot {
+  height: 60svh;
+}
+@media (min-width: 1024px) {
+  html[data-tier="static"] .slot {
+    height: 70svh;
+  }
+}
+
+/* --- Progress helpers. Set --at (start) and optionally --span on the element. --- */
+.reveal {
+  --k: clamp(0, (var(--p) - var(--at, 0)) / var(--span, 0.12), 1);
+  opacity: var(--k);
+  translate: 0 calc((1 - var(--k)) * 0.75rem);
+}
+/* A timeline step: listed from the start, dim until --p reaches --at, then done. */
+.step {
+  --k: clamp(0, (var(--p) - var(--at, 0)) * 30, 1);
+  opacity: calc(0.38 + 0.62 * var(--k));
+}
+.step-dot {
+  opacity: var(--k);
+}
+/* Shown between --from and --to. */
+.window {
+  opacity: calc(
+    clamp(0, (var(--p) - var(--from)) * 25, 1) *
+      clamp(0, (var(--to) - var(--p)) * 25, 1)
+  );
+}
+/* A bar that grows with --p between --at and --at + --span, to --w. */
+.bar-grow {
+  --k: clamp(0, (var(--p) - var(--at, 0)) / var(--span, 0.3), 1);
+  width: calc(var(--w) * var(--k));
+}
+
+/* Statuses scene: carrier wording drifts from scattered spots (--x0, --y0, --r0) onto its common status
+   (--x1, --y1), in % of the slot. */
+.chip-raw {
+  --k: clamp(0, (var(--p) - 0.1) / 0.5, 1);
+  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  transform: translate(
+      calc((var(--x0) + (var(--x1) - var(--x0)) * var(--e)) * 1cqw),
+      calc((var(--y0) + (var(--y1) - var(--y0)) * var(--e)) * 1cqh)
+    )
+    translate(-50%, -50%) rotate(calc(var(--r0) * (1 - var(--e)) * 1deg))
+    scale(calc(1 - 0.3 * var(--e)));
+  opacity: calc(1 - 0.9 * var(--e));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .poster[data-hero] {
+    transition: none;
+  }
+}

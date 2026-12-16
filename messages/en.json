@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "title": "{brand}: every shipment, every carrier, one place",
+    "description": "{brand} brings tracking from every carrier into one view, alerts you on your own rules and shows where delivery slows down."
+  },
+  "nav": {
+    "label": "Main",
+    "skip": "Skip to content"
+  },
+  "comingSoon": "Coming soon",
+  "example": "Example",
+  "hero": {
+    "title": "Every shipment. Every carrier. One place.",
+    "lead": "{brand} brings tracking from every carrier into one view, alerts you on your own rules and shows where delivery slows down.",
+    "secondary": "See how it works"
+  },
+  "circuit": {
+    "label": "How it works",
+    "steps": {
+      "signUp": "Sign up",
+      "add": "Add tracking numbers",
+      "analysis": "See the analysis",
+      "ai": "Get AI insights",
+      "reports": "Get your reports"
+    },
+    "pads": {
+      "paste": "Paste",
+      "file": "Excel / CSV",
+      "api": "API",
+      "pdf": "PDF",
+      "csv": "CSV",
+      "email": "Email"
+    }
+  },
+  "statuses": {
+    "kicker": "One language",
+    "title": "Dozens of carriers. Dozens of status names. One clear timeline.",
+    "body": "Every carrier describes a parcel in its own words, sometimes in its own language. {brand} turns them into one common set of statuses, so every shipment reads the same way.",
+    "raw": {
+      "r1": "Electronic notification received",
+      "r2": "Picked up by courier",
+      "r3": "Departed facility",
+      "r4": "Arrived at sort hub",
+      "r5": "Clearance processing",
+      "r6": "With delivery courier",
+      "r7": "Zugestellt",
+      "r8": "Teslim edildi",
+      "r9": "Left at front door"
+    },
+    "timelineLabel": "Common statuses"
+  },
+  "status": {
+    "info_received": "Label created",
+    "in_transit": "In transit",
+    "in_customs": "In customs",
+    "out_for_delivery": "Out for delivery",
+    "delivered": "Delivered"
+  },
+  "intake": {
+    "kicker": "Add shipments",
+    "title": "Bring them in any way you like.",
+    "body": "Paste tracking numbers, upload an Excel or CSV file, or send them through the API. {brand} recognises the carrier for you.",
+    "sources": {
+      "paste": "Paste numbers",
+      "file": "Excel or CSV",
+      "api": "API"
+    }
+  },
+  "tracking": {
+    "kicker": "Smart tracking",
+    "title": "Checks more often as delivery gets closer.",
+    "body": "A parcel days away is checked once a day. One that is out for delivery, every two hours. You stay current without the noise.",
+    "card": {
+      "route": "Newark, NJ → Toronto, ON",
+      "cadenceLabel": "Next check",
+      "daily": "In 24 hours",
+      "twiceDaily": "In 12 hours",
+      "often": "In 2 hours",
+      "e1": "Label created · Newark, NJ",
+      "e2": "Departed hub · Newark, NJ",
+      "e3": "At the border · Detroit, MI",
+      "e4": "Cleared customs · Windsor, ON",
+      "e5": "Out for delivery · Toronto, ON",
+      "e6": "Delivered · Toronto, ON"
+    }
+  },
+  "alerts": {
+    "kicker": "Alerts",
+    "title": "Alerts on your terms.",
+    "body": "Choose which shipments, what should happen and where the alert goes. Or switch every automatic alert off. It is your call.",
+    "rule": {
+      "label": "New rule",
+      "when": "When",
+      "subject": "Shipments to Mexico",
+      "verb": "are",
+      "event": "Held in customs",
+      "then": "Send",
+      "channel": "An email to the ops team"
+    },
+    "sent": "Email sent: 1 shipment to Mexico City is held in customs at Monterrey"
+  },
+  "analytics": {
+    "kicker": "Analytics",
+    "title": "See where delivery slows down.",
+    "body": "Break delivery down by region, carrier, transit time and delay. Get reports on your schedule, and export everything.",
+    "chartTitle": "Average transit time by carrier",
+    "days": "{value} days",
+    "carrier": "Carrier {letter}",
+    "kpi": {
+      "onTime": "On time",
+      "transit": "Avg. transit",
+      "delayed": "Delayed"
+    }
+  },
+  "clients": {
+    "kicker": "For warehouses and fulfillment",
+    "title": "One account. Every client.",
+    "body": "Give each client their own reports and alerts. And see which carrier is faster on each lane, backed by years of delivery data.",
+    "clientNames": {
+      "c1": "Client: Northwind",
+      "c2": "Client: Contoso",
+      "c3": "Client: Fabrikam"
+    },
+    "lane": "Newark, NJ → Montréal, QC",
+    "faster": "Faster on this lane"
+  },
+  "places": {
+    "roles": {
+      "from": "From",
+      "via": "Via",
+      "hold": "Customs",
+      "to": "To"
+    },
+    "cities": {
+      "newark": "Newark, NJ",
+      "detroit": "Detroit, MI",
+      "toronto": "Toronto, ON",
+      "dallas": "Dallas, TX",
+      "monterrey": "Monterrey, NL",
+      "mexico": "Mexico City",
+      "boston": "Boston, MA",
+      "montreal": "Montréal, QC"
+    }
+  },
+  "manifesto": {
+    "title": "Stop chasing parcels across carrier websites.",
+    "body": "Know where every shipment is, which ones are late and why. In one place, in one language, on your rules.",
+    "taglines": {
+      "a": "One view.",
+      "b": "One status language.",
+      "c": "Your rules."
+    }
+  },
+  "features": {
+    "kicker": "Everything in one place",
+    "title": "Built for the way you ship.",
+    "items": {
+      "statuses": {
+        "title": "One status language",
+        "body": "Every carrier's wording mapped onto one clear timeline."
+      },
+      "polling": {
+        "title": "Smart checking",
+        "body": "Checks get more frequent as delivery nears: daily, every 12 hours, every 2 hours."
+      },
+      "alerts": {
+        "title": "Your rules, your alerts",
+        "body": "Choose the shipments, the event and the channel. Switch off the rest."
+      },
+      "analytics": {
+        "title": "Analytics that answer",
+        "body": "Region, carrier, transit time and delay, with scheduled reports and exports."
+      },
+      "map": {
+        "title": "Routes on a live map",
+        "body": "Follow every route, transfer hub and border crossing on one map."
+      },
+      "clients": {
+        "title": "Built for warehouses and 3PLs",
+        "body": "Clients, per-client reports and per-client alerts in one account."
+      },
+      "carriers": {
+        "title": "Smarter carrier choice",
+        "body": "Lane-by-lane suggestions backed by years of delivery data."
+      },
+      "security": {
+        "title": "Teams and security",
+        "body": "Roles, invitations, Google sign-in, two-factor sign-in and an audit log."
+      }
+    }
+  },
+  "audience": {
+    "kicker": "Who it's for",
+    "title": "From your first parcel to your hundredth client.",
+    "items": {
+      "sellers": {
+        "title": "Online sellers",
+        "body": "Every order, every carrier, one screen."
+      },
+      "teams": {
+        "title": "Seller teams",
+        "body": "Share tracking with the right permissions."
+      },
+      "enterprise": {
+        "title": "Enterprise sellers",
+        "body": "Bulk actions, deeper analytics and scheduled reports."
+      },
+      "warehouses": {
+        "title": "Warehouses and 3PLs",
+        "body": "Track, alert and report per client."
+      },
+      "developers": {
+        "title": "Developers",
+        "body": "Add tracking to your own product with the API."
+      }
+    }
+  },
+  "roadmap": {
+    "kicker": "Roadmap",
+    "title": "Launching soon. Growing from there.",
+    "body": "What arrives at launch, and what comes after.",
+    "phases": {
+      "launch": {
+        "label": "At launch",
+        "tag": "Phase 1",
+        "items": {
+          "a": "Tracking across carriers in one status language",
+          "b": "Paste, Excel/CSV and API intake, plus the first store integrations",
+          "c": "Rule-based email alerts",
+          "d": "Dashboards, scheduled reports and exports",
+          "e": "Route and world map",
+          "f": "Multi-client accounts for warehouses",
+          "g": "Carrier suggestions from years of delivery data",
+          "h": "Teams, roles, two-factor sign-in and an audit log",
+          "i": "English and Turkish"
+        }
+      },
+      "next": {
+        "label": "Next",
+        "tag": "Phase 2",
+        "items": {
+          "a": "Ask your data in plain language with AI",
+          "b": "Create rules and reports by describing them",
+          "c": "Early warnings from carrier notices and regional news",
+          "d": "Guided onboarding",
+          "e": "More store integrations and carriers",
+          "f": "German, French, Spanish and more languages"
+        }
+      },
+      "later": {
+        "label": "Later",
+        "tag": "Phase 3",
+        "items": {
+          "a": "Mobile app with push notifications",
+          "b": "New carriers connected without custom code",
+          "c": "Anomaly detection and advanced analytics",
+          "d": "White-label: your brand, your domain, campaign metrics"
+        }
+      }
+    }
+  },
+  "developers": {
+    "kicker": "For developers",
+    "title": "Add tracking to your product.",
+    "body": "Send tracking numbers to the REST API and read every shipment back in the same common format.",
+    "codeLabel": "Example request"
+  },
+  "finale": {
+    "title": "Every shipment, in one place. Soon.",
+    "body": "{brand} is getting ready. Tracking, alerts and analytics for every carrier, on one map."
+  },
+  "footer": {
+    "label": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "notice": "Data Processing Notice",
+    "copyright": "© {year} {brand}"
+  }
+}
