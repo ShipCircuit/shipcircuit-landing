@@ -21,7 +21,7 @@ The brand (name, logo files, colours) lives in `brand/`.
 
 ## Run
 
-Needs Node 24 and pnpm 9.
+Needs Node 20 or later and pnpm 9.
 
 ```sh
 pnpm install
@@ -30,6 +30,10 @@ pnpm build   # static site in out/
 ```
 
 Checks: `pnpm lint`, `pnpm type:check`, `pnpm test`, `pnpm format:check`.
+
+## Deploy (Vercel)
+
+Import the repository in Vercel. The framework preset is Next.js, with the default build command and no environment variables. Vercel detects the static export (`output: "export"`) and serves it.
 
 ## How it works
 
