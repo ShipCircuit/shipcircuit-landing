@@ -1,7 +1,6 @@
 import { brand } from "@brand";
 // The official logo, imported from brand/assets.
 import logo from "@brand/assets/svg/logo-dark.svg";
-import { LINKS } from "@/content/links";
 import { ComingSoon, type T } from "./ui";
 
 function Logo({ className }: { className: string }) {
@@ -46,27 +45,10 @@ export function Header({ t }: { t: T }) {
 }
 
 export function Footer({ t }: { t: T }) {
-  const legal = [
-    [LINKS.privacy, t("footer.privacy")],
-    [LINKS.terms, t("footer.terms")],
-    [LINKS.cookies, t("footer.cookies")],
-    [LINKS.notice, t("footer.notice")],
-  ];
   return (
     <footer className="relative z-10 border-t border-line bg-ink">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-[clamp(1.25rem,5vw,4rem)] py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-[clamp(1.25rem,5vw,4rem)] py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <Logo className="h-7 w-auto" />
-        <nav aria-label={t("footer.label")}>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legal.map(([href, label]) => (
-              <li key={href}>
-                <a href={href} className="hover:text-fog">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
       </div>
     </footer>

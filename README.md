@@ -45,3 +45,9 @@ Import the repository in Vercel. The framework preset is Next.js, with the defau
 - **Globe data.**
   - Land is drawn from bitmaps in `src/globe/land-mask.ts`: 1° for the world and 0.25° for North America. `pnpm land-mask` regenerates them from `scripts/earth-water.jpg`, a NASA water mask (public domain).
   - Routes are drawn like circuit traces.
+
+## License
+
+© ShipCircuit, all rights reserved.
+
+The repository is public for reference only. No open-source licence is granted.

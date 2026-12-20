@@ -270,11 +270,6 @@
     "body": "{brand} is getting ready. Tracking, alerts and analytics for every carrier, on one map."
   },
   "footer": {
-    "label": "Legal",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "cookies": "Cookie Policy",
-    "notice": "Data Processing Notice",
     "copyright": "© {year} {brand}"
   }
 }
